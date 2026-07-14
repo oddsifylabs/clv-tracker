@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Settle bet — CLV Tracker{% endblock %}
+{% block content %}
+<h1>Settle bet</h1>
+<p class="muted">
+  {{ bet.sport }} · {{ bet.book }} · <strong>{{ bet.selection }}</strong>
+  · got {{ bet.line_received or bet.decimal_received }} · staked ${{ "%.2f"|format(bet.stake) }} on {{ bet.game_date }}
+</p>
+
+<form method="post" class="card form">
+  <label>Closing line (American, e.g. -115)
+    <input type="text" name="closing_line" placeholder="-115" required>
+  </label>
+
+  <label>Result
+    <select name="result" required>
+      <option value="win">Win</option>
+      <option value="loss">Loss</option>
+      <option value="push">Push</option>
+    </select>
+  </label>
+
+  <p class="muted">
+    On submit: CLV% will be computed from the price you got vs. the closing line,
+    and your bankroll will be credited/debited with the P&amp;L.
+  </p>
+
+  <button class="btn primary" type="submit">Settle bet</button>
+  <a class="btn" href="/bets">Cancel</a>
+</form>
+{% endblock %}

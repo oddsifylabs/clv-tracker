@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Account — CLV Tracker{% endblock %}
+{% block content %}
+<h1>Account</h1>
+
+<section class="card">
+  <h2>Plan</h2>
+  <p>Current plan: <strong>{{ user.plan }}</strong></p>
+  {% if user.plan_expires_at %}
+    <p>Expires: {{ user.plan_expires_at }}</p>
+  {% endif %}
+  {% if user.plan != 'pro' %}
+    <p>Upgrade to Pro: $5/month or $45/year.</p>
+    <p class="muted">Stripe integration is coming. For now, contact support to upgrade.</p>
+  {% endif %}
+</section>
+
+<section class="card">
+  <h2>Update bankroll</h2>
+  <p>Current: ${{ "%.2f"|format(user.bankroll_current) }} · Starting: ${{ "%.2f"|format(user.bankroll_start) }}</p>
+  <form method="post" action="/account/bankroll" class="form">
+    <label>New starting bankroll ($)
+      <input type="number" name="bankroll" step="0.01" min="0" value="{{ user.bankroll_start }}" required>
+    </label>
+    <button class="btn primary" type="submit">Update</button>
+  </form>
+  <p class="muted">Resets the bankroll curve. Use if you topped off and want a fresh baseline.</p>
+</section>
+
+<section class="card">
+  <h2>Account info</h2>
+  <p>Email: {{ user.email }}</p>
+  <p>Member since: {{ user.created_at }}</p>
+</section>
+{% endblock %}

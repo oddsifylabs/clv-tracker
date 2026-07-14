@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}CLV Tracker{% endblock %}</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js" defer></script>
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <nav class="topnav">
+    <a class="brand" href="/">📊 CLV Tracker</a>
+    <div class="nav-links">
+      {% if user %}
+        <a href="/dashboard">Dashboard</a>
+        <a href="/bets">Bets</a>
+        <a href="/bets/new">+ New Bet</a>
+        <a href="/account">{{ user.email }}</a>
+        <form method="post" action="/logout" style="display:inline">
+          <button class="link-btn" type="submit">Logout</button>
+        </form>
+      {% else %}
+        <a href="/login">Login</a>
+        <a href="/signup" class="primary">Sign up</a>
+      {% endif %}
+    </div>
+  </nav>
+  <main class="container">
+    {% if flash %}
+      <div class="flash flash-{{ flash.type }}">{{ flash.message }}</div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer>
+    <p>CLV Tracker · Built for sharp bettors · <a href="/">Home</a></p>
+  </footer>
+</body>
+</html>

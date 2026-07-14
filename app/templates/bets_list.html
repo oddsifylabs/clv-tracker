@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Bets — CLV Tracker{% endblock %}
+{% block content %}
+<h1>Your bets</h1>
+
+<form method="get" class="filter-bar">
+  <label>Sport
+    <select name="sport" onchange="this.form.submit()">
+      <option value="all" {% if sport == 'all' %}selected{% endif %}>All</option>
+      {% for code, label in sports %}
+        <option value="{{ code }}" {% if sport == code %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Status
+    <select name="status" onchange="this.form.submit()">
+      <option value="all" {% if status == 'all' %}selected{% endif %}>All</option>
+      <option value="pending" {% if status == 'pending' %}selected{% endif %}>Pending</option>
+      <option value="settled" {% if status == 'settled' %}selected{% endif %}>Settled</option>
+    </select>
+  </label>
+</form>
+
+{% if bets %}
+<table class="bet-table">
+  <thead>
+    <tr>
+      <th>Date</th>
+      <th>Sport</th>
+      <th>Book</th>
+      <th>Selection</th>
+      <th>Line got</th>
+      <th>Stake</th>
+      <th>Closing</th>
+      <th>CLV%</th>
+      <th>Result</th>
+      <th>P&amp;L</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for b in bets %}
+    <tr>
+      <td>{{ b.game_date }}</td>
+      <td>{{ b.sport }}</td>
+      <td>{{ b.book }}</td>
+      <td>{{ b.selection }}</td>
+      <td>{{ b.line_received or "—" }}</td>
+      <td>${{ "%.2f"|format(b.stake) }}</td>
+      <td>{{ b.closing_line or "—" }}</td>
+      <td class="{% if b.clv_pct and b.clv_pct > 0 %}good{% elif b.clv_pct and b.clv_pct < 0 %}bad{% endif %}">
+        {% if b.clv_pct is not none %}{{ "%.2f"|format(b.clv_pct) }}%{% else %}—{% endif %}
+      </td>
+      <td>
+        {% if b.result %}
+          <span class="badge {{ b.result }}">{{ b.result }}</span>
+        {% else %}
+          <span class="badge pending">pending</span>
+        {% endif %}
+      </td>
+      <td class="{% if b.pnl and b.pnl > 0 %}good{% elif b.pnl and b.pnl < 0 %}bad{% endif %}">
+        {% if b.pnl is not none %}{{ "+" if b.pnl > 0 else "" }}${{ "%.2f"|format(b.pnl) }}{% else %}—{% endif %}
+      </td>
+      <td>
+        {% if not b.result %}
+          <a class="btn small" href="/bets/{{ b.id }}/close">Settle</a>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="muted">No bets yet. <a href="/bets/new">Add one</a>.</p>
+{% endif %}
+{% endblock %}

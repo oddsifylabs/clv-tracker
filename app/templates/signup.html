@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Sign up — CLV Tracker{% endblock %}
+{% block content %}
+<h1>Create your account</h1>
+<p>Track every bet. Beat the close.</p>
+<form method="post" class="card form">
+  <label>Email
+    <input type="email" name="email" required autocomplete="email">
+  </label>
+  <label>Password (min 8 chars)
+    <input type="password" name="password" minlength="8" required autocomplete="new-password">
+  </label>
+  <label>Starting bankroll ($)
+    <input type="number" name="bankroll" step="0.01" min="1" value="1000" required>
+  </label>
+  <button class="btn primary" type="submit">Create account</button>
+</form>
+<p>Already have one? <a href="/login">Login</a>.</p>
+{% endblock %}

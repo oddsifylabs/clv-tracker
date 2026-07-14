@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}New Bet — CLV Tracker{% endblock %}
+{% block content %}
+<h1>Log a bet</h1>
+<p class="muted">You can settle it (closing line + result) right now or come back later.</p>
+
+<form method="post" class="card form">
+  <div class="grid-2">
+    <label>Sport
+      <select name="sport" id="sport-select" required>
+        <option value="">— select —</option>
+        {% for code, label in sports %}
+          <option value="{{ code }}">{{ label }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Book
+      <select name="book" required>
+        {% for b in books %}<option>{{ b }}</option>{% endfor %}
+      </select>
+    </label>
+  </div>
+
+  <div class="grid-2">
+    <label>Bet type
+      <select name="bet_type" required>
+        {% for code, label in bet_types %}<option value="{{ code }}">{{ label }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Selection
+      <input type="text" name="selection" placeholder="e.g. Lakers -3.5 or Over 47.5" required>
+    </label>
+  </div>
+
+  <div class="grid-2">
+    <label>Line you got (American, e.g. -110)
+      <input type="text" name="line_received" placeholder="-110" required>
+    </label>
+    <label>Stake ($)
+      <input type="number" name="stake" step="0.01" min="0.01" required>
+    </label>
+  </div>
+
+  <label>Game date
+    <input type="date" name="game_date" value="{{ today }}" required>
+  </label>
+
+  <label>Notes (optional)
+    <textarea name="notes" rows="2" placeholder="Why you bet it…"></textarea>
+  </label>
+
+  <button class="btn primary" type="submit">Save bet</button>
+  <a class="btn" href="/bets">Cancel</a>
+</form>
+{% endblock %}
